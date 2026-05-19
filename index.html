@@ -1,0 +1,161 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0}
+
+.header{background:linear-gradient(135deg,#1F4E79 0%,#2E75B6 50%,#1D9E75 100%);border-radius:var(--border-radius-lg);padding:20px 24px;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between}
+.header-left{}
+.header-title{font-size:20px;font-weight:500;color:#fff;letter-spacing:.01em}
+.header-logo{font-size:11px;color:rgba(255,255,255,.7);margin-bottom:4px;text-transform:uppercase;letter-spacing:.1em}
+.header-date{font-size:11px;color:rgba(255,255,255,.7);margin-top:4px}
+.live{display:flex;align-items:center;gap:6px;font-size:11px;color:#fff;font-weight:500;background:rgba(255,255,255,.15);padding:6px 12px;border-radius:99px}
+.dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.5rem}
+.nav-btn{padding:12px 8px;border-radius:var(--border-radius-lg);border:none;font-size:13px;cursor:pointer;text-align:center;font-weight:500;opacity:.65;transition:opacity .15s}
+.nav-btn.on{opacity:1}
+.nav-btn.j{background:#E6F1FB;color:#0C447C}.nav-btn.j.on{background:#1F4E79;color:#fff}
+.nav-btn.p{background:#E1F5EE;color:#085041}.nav-btn.p.on{background:#1D9E75;color:#fff}
+.nav-btn.c{background:#FAEEDA;color:#633806}.nav-btn.c.on{background:#BA7517;color:#fff}
+.nav-btn.ca{background:#EEEDFE;color:#3C3489}.nav-btn.ca.on{background:#7F77DD;color:#fff}
+
+.pg{display:none}.pg.on{display:block}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
+.num-card{border-radius:var(--border-radius-lg);padding:20px 16px;position:relative;overflow:hidden}
+.nc-icon{position:absolute;right:14px;top:14px;font-size:22px;opacity:.2}
+.nc-label{font-size:12px;margin-bottom:10px;font-weight:500}
+.nc-val{font-size:36px;font-weight:500;line-height:1}
+.c-blue{background:#E6F1FB}.c-blue .nc-label{color:#185FA5}.c-blue .nc-val{color:#0C447C}.c-blue .nc-icon{color:#185FA5}
+.c-teal{background:#E1F5EE}.c-teal .nc-label{color:#0F6E56}.c-teal .nc-val{color:#085041}.c-teal .nc-icon{color:#0F6E56}
+.c-amber{background:#FAEEDA}.c-amber .nc-label{color:#854F0B}.c-amber .nc-val{color:#633806}.c-amber .nc-icon{color:#854F0B}
+.c-purple{background:#EEEDFE}.c-purple .nc-label{color:#534AB7}.c-purple .nc-val{color:#3C3489}.c-purple .nc-icon{color:#534AB7}
+.c-coral{background:#FAECE7}.c-coral .nc-label{color:#993C1D}.c-coral .nc-val{color:#712B13}.c-coral .nc-icon{color:#993C1D}
+.c-green{background:#EAF3DE}.c-green .nc-label{color:#3B6D11}.c-green .nc-val{color:#27500A}.c-green .nc-icon{color:#3B6D11}
+.c-gray{background:var(--color-background-secondary)}.c-gray .nc-label{color:var(--color-text-secondary)}.c-gray .nc-val{color:var(--color-text-primary)}.c-gray .nc-icon{color:var(--color-text-secondary)}
+
+.tbl-wrap{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:1.5rem}
+.tbl-header{padding:12px 16px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px}
+.tbl-header-dot{width:10px;height:10px;border-radius:2px}
+.tbl-title{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead tr{background:var(--color-background-secondary)}
+th{padding:10px 14px;font-size:11px;font-weight:500;color:var(--color-text-secondary);text-align:left;border-bottom:0.5px solid var(--color-border-tertiary);text-transform:uppercase;letter-spacing:.04em}
+th:not(:first-child){text-align:center}
+td{padding:10px 14px;font-size:13px;color:var(--color-text-primary);border-bottom:0.5px solid var(--color-border-tertiary)}
+td:not(:first-child){text-align:center;font-weight:500}
+tr:last-child td{border-bottom:none}
+tr.total-row td{background:var(--color-background-secondary);font-weight:500}
+.coming{display:flex;align-items:center;justify-content:center;height:220px;flex-direction:column;gap:12px}
+.coming-text{font-size:14px;color:var(--color-text-secondary)}
+</style>
+
+<div class="wrap">
+
+  <!-- Beautiful Header -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-logo">Medfuture</div>
+      <div class="header-title">Daily Operations Overview</div>
+      <div class="header-date">19 May 2026</div>
+    </div>
+    <div class="live"><div class="dot"></div>Live data</div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav">
+    <button class="nav-btn j on" onclick="showPg('jobs',this)"><i class="ti ti-briefcase" aria-hidden="true"></i> Job Orders</button>
+    <button class="nav-btn p" onclick="showPg('prospects',this)"><i class="ti ti-users" aria-hidden="true"></i> Prospects</button>
+    <button class="nav-btn c" onclick="showPg('clients',this)"><i class="ti ti-building" aria-hidden="true"></i> Clients</button>
+    <button class="nav-btn ca" onclick="showPg('candidate',this)"><i class="ti ti-user" aria-hidden="true"></i> Candidate</button>
+  </div>
+
+  <!-- Job Orders -->
+  <div id="pg-jobs" class="pg on">
+    <div class="grid4">
+      <div class="num-card c-blue"><i class="ti ti-file-plus nc-icon" aria-hidden="true"></i><div class="nc-label">Submitted</div><div class="nc-val">42</div></div>
+      <div class="num-card c-teal"><i class="ti ti-world nc-icon" aria-hidden="true"></i><div class="nc-label">Published</div><div class="nc-val">18</div></div>
+      <div class="num-card c-amber"><i class="ti ti-user-check nc-icon" aria-hidden="true"></i><div class="nc-label">Assigned</div><div class="nc-val">11</div></div>
+      <div class="num-card c-purple"><i class="ti ti-bookmark nc-icon" aria-hidden="true"></i><div class="nc-label">Saved</div><div class="nc-val">7</div></div>
+    </div>
+    <div class="tbl-wrap">
+      <div class="tbl-header"><div class="tbl-header-dot" style="background:#1F4E79"></div><div class="tbl-title">Breakdown by division</div></div>
+      <table>
+        <thead><tr><th>Division</th><th>Submitted</th><th>Published</th><th>Assigned</th><th>Saved</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>Medical</td><td>18</td><td>8</td><td>5</td><td>3</td><td>34</td></tr>
+          <tr><td>AHP</td><td>14</td><td>6</td><td>4</td><td>2</td><td>26</td></tr>
+          <tr><td>MHD</td><td>7</td><td>3</td><td>2</td><td>1</td><td>13</td></tr>
+          <tr><td>OHD</td><td>3</td><td>1</td><td>0</td><td>1</td><td>5</td></tr>
+          <tr class="total-row"><td>Total</td><td>42</td><td>18</td><td>11</td><td>7</td><td>78</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Prospects -->
+  <div id="pg-prospects" class="pg">
+    <div class="grid4">
+      <div class="num-card c-teal"><i class="ti ti-check nc-icon" aria-hidden="true"></i><div class="nc-label">Proposed</div><div class="nc-val">143</div></div>
+      <div class="num-card c-amber"><i class="ti ti-hand-stop nc-icon" aria-hidden="true"></i><div class="nc-label">Tapped</div><div class="nc-val">38</div></div>
+      <div class="num-card c-gray"><i class="ti ti-minus nc-icon" aria-hidden="true"></i><div class="nc-label">N/A</div><div class="nc-val">500</div></div>
+      <div class="num-card c-blue"><i class="ti ti-users nc-icon" aria-hidden="true"></i><div class="nc-label">Total</div><div class="nc-val">681</div></div>
+    </div>
+    <div class="tbl-wrap">
+      <div class="tbl-header"><div class="tbl-header-dot" style="background:#1D9E75"></div><div class="tbl-title">Breakdown by state</div></div>
+      <table>
+        <thead><tr><th>State</th><th>Proposed</th><th>Tapped</th><th>N/A</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>Queensland</td><td>45</td><td>12</td><td>123</td><td>180</td></tr>
+          <tr><td>New South Wales</td><td>40</td><td>10</td><td>115</td><td>165</td></tr>
+          <tr><td>Victoria</td><td>32</td><td>8</td><td>102</td><td>142</td></tr>
+          <tr><td>Western Australia</td><td>16</td><td>5</td><td>64</td><td>85</td></tr>
+          <tr><td>South Australia</td><td>10</td><td>3</td><td>49</td><td>62</td></tr>
+          <tr class="total-row"><td>Total</td><td>143</td><td>38</td><td>453</td><td>634</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Clients -->
+  <div id="pg-clients" class="pg">
+    <div class="grid4">
+      <div class="num-card c-blue"><i class="ti ti-list-check nc-icon" aria-hidden="true"></i><div class="nc-label">Listed</div><div class="nc-val">412</div></div>
+      <div class="num-card c-coral"><i class="ti ti-list-x nc-icon" aria-hidden="true"></i><div class="nc-label">Non-listed</div><div class="nc-val">1,218</div></div>
+      <div class="num-card c-green"><i class="ti ti-building nc-icon" aria-hidden="true"></i><div class="nc-label">Total</div><div class="nc-val">1,630</div></div>
+      <div class="num-card c-amber"><i class="ti ti-plus nc-icon" aria-hidden="true"></i><div class="nc-label">New today</div><div class="nc-val">14</div></div>
+    </div>
+    <div class="tbl-wrap">
+      <div class="tbl-header"><div class="tbl-header-dot" style="background:#BA7517"></div><div class="tbl-title">Breakdown by division</div></div>
+      <table>
+        <thead><tr><th>Division</th><th>Listed</th><th>Non-listed</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>AHP</td><td>180</td><td>450</td><td>630</td></tr>
+          <tr><td>Medical</td><td>120</td><td>280</td><td>400</td></tr>
+          <tr><td>MHD</td><td>80</td><td>220</td><td>300</td></tr>
+          <tr><td>OHD</td><td>32</td><td>88</td><td>120</td></tr>
+          <tr><td>General Practice</td><td>0</td><td>180</td><td>180</td></tr>
+          <tr class="total-row"><td>Total</td><td>412</td><td>1,218</td><td>1,630</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Candidate -->
+  <div id="pg-candidate" class="pg">
+    <div class="coming">
+      <i class="ti ti-clock" style="font-size:36px;color:var(--color-text-secondary)" aria-hidden="true"></i>
+      <div class="coming-text">Candidate data coming soon</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPg(name,btn){
+  ['jobs','prospects','clients','candidate'].forEach(t=>document.getElementById('pg-'+t).classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
